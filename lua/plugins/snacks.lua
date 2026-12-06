@@ -1,31 +1,31 @@
 vim.pack.add({
-	"https://github.com/folke/snacks.nvim",
+    "https://github.com/folke/snacks.nvim",
 })
 
 require("snacks").setup({
-	bigfile = { enabled = true },
-	dashboard = { enabled = false },
-	-- explorer = { enabled = true },
-	-- indent = { enabled = true },
-	input = { enabled = true },
-	notifier = {
-		enabled = true,
-		timeout = 3000,
-	},
-	picker = { ignored = true, hidden = true },
-	quickfile = { enabled = true },
-	scope = { enabled = true },
-	statuscolumn = { enabled = true },
-	words = { enabled = true },
-	lazygit = { enabled = true },
+    bigfile = { enabled = true },
+    dashboard = { enabled = false },
+    -- explorer = { enabled = true },
+    -- indent = { enabled = true },
+    input = { enabled = true },
+    notifier = {
+        enabled = true,
+        timeout = 3000,
+    },
+    picker = { ignored = true, hidden = true },
+    quickfile = { enabled = true },
+    scope = { enabled = true },
+    statuscolumn = { enabled = true },
+    words = { enabled = true },
+    lazygit = { enabled = true },
 })
 
 vim.keymap.set("n", "<leader>tt", function()
-	Snacks.terminal()
+    Snacks.terminal()
 end, { desc = "Toggle terminal" })
 
 vim.keymap.set("n", "<leader>e", function()
-	Snacks.explorer()
+    Snacks.explorer()
 end, { desc = "Toggle file explorer" })
 -- vim.keymap.set("n", "<leader>ff", function()
 -- 	Snacks.picker.files()
@@ -51,19 +51,19 @@ end, { desc = "Toggle file explorer" })
 -- end, { desc = "Git Log Line" })
 
 vim.keymap.set("n", "<leader>gs", function()
-	Snacks.picker.git_status()
+    Snacks.picker.git_status()
 end, { desc = "Git Status" })
 
 vim.keymap.set("n", "<leader>gS", function()
-	Snacks.picker.git_stash()
+    Snacks.picker.git_stash()
 end, { desc = "Git Stash" })
 
 vim.keymap.set("n", "<leader>gd", function()
-	Snacks.picker.git_diff()
+    Snacks.picker.git_diff()
 end, { desc = "Git Diff (Hunks)" })
 
 vim.keymap.set("n", "<leader>gf", function()
-	Snacks.picker.git_log_file()
+    Snacks.picker.git_log_file()
 end, { desc = "Git Log File" })
 
 -- Lazygit (replaced by fugitive, see plugins/fugitive.lua)

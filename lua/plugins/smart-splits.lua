@@ -1,14 +1,14 @@
 vim.pack.add({
-	-- Pinned to v2: v3 moved WezTerm support into a separate, still-unstable backend plugin.
-	-- v2 sets the IS_NVIM user var that ~/.config/wezterm/wezterm.lua checks.
-	{ src = "https://github.com/mrjones2014/smart-splits.nvim", version = "v2.1.1-final" },
+    -- Pinned to v2: v3 moved WezTerm support into a separate, still-unstable backend plugin.
+    -- v2 sets the IS_NVIM user var that ~/.config/wezterm/wezterm.lua checks.
+    { src = "https://github.com/mrjones2014/smart-splits.nvim", version = "v2.1.1-final" },
 })
 
 local ss = require("smart-splits")
 ss.setup({
-	-- don't wrap to the opposite side when at an edge; hand off to WezTerm instead
-	at_edge = "stop",
-	multiplexer_integration = "wezterm",
+    -- don't wrap to the opposite side when at an edge; hand off to WezTerm instead
+    at_edge = "stop",
+    multiplexer_integration = "wezterm",
 })
 
 -- Move between Neovim windows and WezTerm panes seamlessly
