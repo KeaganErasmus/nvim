@@ -1,5 +1,10 @@
 {
   "plugins": {
+    "compile-mode.nvim": {
+      "rev": "0c91728af9e8433ec1beb99f51e6264df7ab3ee6",
+      "src": "https://github.com/ej-shafran/compile-mode.nvim",
+      "version": "5.0.0 - 6.0.0"
+    },
     "conform.nvim": {
       "rev": "619363c30309d29ffa631e67c8183f2a72caa373",
       "src": "https://github.com/stevearc/conform.nvim"

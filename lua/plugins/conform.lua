@@ -5,13 +5,12 @@ vim.pack.add({
 require("conform").setup({
     formatters_by_ft = {
         lua = { "stylua" },
-        odin = { "odinfmt" },
         rust = { "rustfmt" },
         go = { "goimports", "gofumpt" },
         javascript = { "prettierd", "prettier", stop_after_first = true },
         typescript = { "prettierd", "prettier", stop_after_first = true },
     },
-    -- Filetypes without a formatter above (e.g. C/C++ via clangd) use the LSP.
+    -- Filetypes without a formatter above (C/C++ via clangd, Odin via ols) use the LSP.
     default_format_opts = { lsp_format = "fallback" },
     format_on_save = function(bufnr)
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
