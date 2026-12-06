@@ -25,6 +25,28 @@ require("snacks").setup({
     lazygit = { enabled = true },
 })
 
+-- The Ubuntu PPA build of Neovim links the distro's old LuaJIT (2.1.0-beta3), which lacks
+-- `string.buffer`. Snacks uses it to save picker history/frecency, erroring on exit.
+-- Provide a msgpack stand-in only while Snacks' key-value store runs: a global stand-in
+-- would make Neovim's own runtime think the real module exists. No-op on modern builds.
+if not pcall(require, "string.buffer") then
+    local KV = require("snacks.picker.util.kv")
+    local shim = { encode = vim.mpack.encode, decode = vim.mpack.decode }
+    local function with_shim(fn)
+        return function(...)
+            package.loaded["string.buffer"] = shim
+            local ok, res = pcall(fn, ...)
+            package.loaded["string.buffer"] = nil
+            if not ok then
+                error(res, 0)
+            end
+            return res
+        end
+    end
+    KV.new = with_shim(KV.new)
+    KV.close = with_shim(KV.close)
+end
+
 local function map(lhs, rhs, desc)
     vim.keymap.set("n", lhs, rhs, { desc = desc })
 end
