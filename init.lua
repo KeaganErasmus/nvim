@@ -1,5 +1,11 @@
 vim.g.mapleader = " "
 
+-- Remote-plugin providers: no plugin here uses them, so skip loading/checking them.
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- OPTIONS
 vim.o.number = true
 vim.o.relativenumber = true
