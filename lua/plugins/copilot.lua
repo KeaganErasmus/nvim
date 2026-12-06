@@ -1,3 +1,7 @@
+-- Start with Copilot suggestions off; turn on per session with <leader>ce.
+-- Set before copilot.vim loads so it never starts suggesting.
+vim.g.copilot_enabled = false
+
 vim.pack.add({
     "https://github.com/github/copilot.vim",
     "https://github.com/folke/sidekick.nvim",
