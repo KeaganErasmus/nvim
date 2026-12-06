@@ -10,6 +10,8 @@ vim.o.scrolloff = 10
 vim.o.list = true
 vim.o.confirm = true
 vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.opt.expandtab = true
 
 vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -35,10 +37,6 @@ vim.keymap.set({ "t", "i" }, "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Go to left 
 vim.keymap.set({ "t", "i" }, "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Go to lower window" })
 vim.keymap.set({ "t", "i" }, "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Go to upper window" })
 vim.keymap.set({ "t", "i" }, "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Go to right window" })
-vim.keymap.set({ "n" }, "<C-h>", "<C-w>h", { desc = "Go to left window" })
-vim.keymap.set({ "n" }, "<C-j>", "<C-w>j", { desc = "Go to lower window" })
-vim.keymap.set({ "n" }, "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-vim.keymap.set({ "n" }, "<C-l>", "<C-w>l", { desc = "Go to right window" })
 
 vim.api.nvim_set_keymap(
 	"n",
