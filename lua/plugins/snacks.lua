@@ -5,14 +5,19 @@ vim.pack.add({
 require("snacks").setup({
     bigfile = { enabled = true },
     dashboard = { enabled = false },
-    -- explorer = { enabled = true },
-    -- indent = { enabled = true },
     input = { enabled = true },
     notifier = {
         enabled = true,
         timeout = 3000,
     },
-    picker = { ignored = true, hidden = true },
+    picker = {
+        -- hidden/ignored are per-source options (a top-level `hidden` means something else)
+        sources = {
+            files = { hidden = true, ignored = true },
+            explorer = { hidden = true, ignored = true },
+            grep = { hidden = true }, -- not ignored: avoids grepping node_modules/target
+        },
+    },
     quickfile = { enabled = true },
     scope = { enabled = true },
     statuscolumn = { enabled = true },
@@ -20,57 +25,44 @@ require("snacks").setup({
     lazygit = { enabled = true },
 })
 
-vim.keymap.set("n", "<leader>tt", function()
+local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { desc = desc })
+end
+
+map("<leader>tt", function()
     Snacks.terminal()
-end, { desc = "Toggle terminal" })
-
-vim.keymap.set("n", "<leader>e", function()
+end, "Toggle terminal")
+map("<leader>e", function()
     Snacks.explorer()
-end, { desc = "Toggle file explorer" })
--- vim.keymap.set("n", "<leader>ff", function()
--- 	Snacks.picker.files()
--- end)
--- vim.keymap.set("n", "<leader>fg", function()
--- 	Snacks.picker.grep()
--- end)
---
+end, "Toggle file explorer")
 
--- Buffer keybinds
--- vim.keymap.set("n", "<leader>fb", function()
--- 	Snacks.picker.buffers()
--- end, { desc = "Find buffers" })
---
--- Git stuff
--- vim.keymap.set("n", "<leader>gl", function()
--- 	-- Snacks.lazygit.log({})
--- 	Snacks.picker.git_log()
--- end, { desc = "Git Log" })
+-- Find
+map("<leader>ff", function()
+    Snacks.picker.files()
+end, "Find files")
+map("<leader>fg", function()
+    Snacks.picker.grep()
+end, "Live grep")
+map("<leader>fb", function()
+    Snacks.picker.buffers()
+end, "Find buffers")
+map("<leader>fh", function()
+    Snacks.picker.help()
+end, "Find help")
+map("<leader>fr", function()
+    Snacks.picker.resume()
+end, "Resume last picker")
 
--- vim.keymap.set("n", "<leader>gL", function()
--- 	Snacks.picker.git_log_line()
--- end, { desc = "Git Log Line" })
-
-vim.keymap.set("n", "<leader>gs", function()
+-- Git
+map("<leader>gs", function()
     Snacks.picker.git_status()
-end, { desc = "Git Status" })
-
-vim.keymap.set("n", "<leader>gS", function()
+end, "Git Status")
+map("<leader>gS", function()
     Snacks.picker.git_stash()
-end, { desc = "Git Stash" })
-
-vim.keymap.set("n", "<leader>gd", function()
+end, "Git Stash")
+map("<leader>gd", function()
     Snacks.picker.git_diff()
-end, { desc = "Git Diff (Hunks)" })
-
-vim.keymap.set("n", "<leader>gf", function()
+end, "Git Diff (Hunks)")
+map("<leader>gf", function()
     Snacks.picker.git_log_file()
-end, { desc = "Git Log File" })
-
--- Lazygit (replaced by fugitive, see plugins/fugitive.lua)
--- vim.keymap.set("n", "<leader>gg", function()
--- 	Snacks.lazygit()
--- end, { desc = "Lazygit" })
---
--- vim.keymap.set("n", "<leader>gb", function()
--- 	Snacks.lazygit.log_file()
--- end, { desc = "Lazygit Current File History" })
+end, "Git Log File")

@@ -17,6 +17,16 @@ vim.keymap.set("n", "<C-j>", ss.move_cursor_down, { desc = "Go to lower window/p
 vim.keymap.set("n", "<C-k>", ss.move_cursor_up, { desc = "Go to upper window/pane" })
 vim.keymap.set("n", "<C-l>", ss.move_cursor_right, { desc = "Go to right window/pane" })
 
+-- Same from terminal mode (leave terminal-insert first)
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    vim.keymap.set(
+        "t",
+        "<C-" .. key .. ">",
+        "<C-\\><C-n><cmd>lua require('smart-splits').move_cursor_" .. dir .. "()<CR>",
+        { desc = "Go to " .. dir .. " window/pane" }
+    )
+end
+
 -- Resize Neovim windows and WezTerm panes with the same keys
 vim.keymap.set("n", "<C-A-h>", ss.resize_left, { desc = "Resize left" })
 vim.keymap.set("n", "<C-A-j>", ss.resize_down, { desc = "Resize down" })

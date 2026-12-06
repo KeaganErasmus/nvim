@@ -2,6 +2,5 @@ vim.pack.add({
     "https://github.com/rachartier/tiny-inline-diagnostic.nvim",
 })
 
-require("tiny-inline-diagnostic").setup({
-    vim.diagnostic.config({ virtual_text = false }),
-})
+require("tiny-inline-diagnostic").setup()
+vim.diagnostic.config({ virtual_text = false })
