@@ -1,76 +1,107 @@
 vim.pack.add({
-	"https://github.com/folke/snacks.nvim",
+    "https://github.com/folke/snacks.nvim",
 })
 
 require("snacks").setup({
-	bigfile = { enabled = true },
-	dashboard = { enabled = false },
-	-- explorer = { enabled = true },
-	-- indent = { enabled = true },
-	input = { enabled = true },
-	notifier = {
-		enabled = true,
-		timeout = 3000,
-	},
-	picker = { ignored = true, hidden = true },
-	quickfile = { enabled = true },
-	scope = { enabled = true },
-	statuscolumn = { enabled = true },
-	words = { enabled = true },
-	lazygit = { enabled = true },
+    bigfile = { enabled = true },
+    dashboard = { enabled = false },
+    input = { enabled = true },
+    notifier = {
+        enabled = true,
+        timeout = 3000,
+    },
+    picker = {
+        -- hidden/ignored are per-source options (a top-level `hidden` means something else)
+        sources = {
+            files = { hidden = true, ignored = true },
+            explorer = { hidden = true, ignored = true },
+            grep = { hidden = true }, -- not ignored: avoids grepping node_modules/target
+        },
+    },
+    quickfile = { enabled = true },
+    scope = { enabled = true },
+    statuscolumn = { enabled = true },
+    words = { enabled = true },
+    lazygit = { enabled = true },
 })
 
-vim.keymap.set("n", "<leader>tt", function()
-	Snacks.terminal()
-end, { desc = "Toggle terminal" })
+-- The Ubuntu PPA build of Neovim links the distro's old LuaJIT (2.1.0-beta3), which lacks
+-- `string.buffer`. Snacks uses it to save picker history/frecency, erroring on exit.
+-- Provide a msgpack stand-in only while Snacks' key-value store runs: a global stand-in
+-- would make Neovim's own runtime think the real module exists. No-op on modern builds.
+if not pcall(require, "string.buffer") then
+    local KV = require("snacks.picker.util.kv")
+    local shim = { encode = vim.mpack.encode, decode = vim.mpack.decode }
+    local function with_shim(fn)
+        return function(...)
+            package.loaded["string.buffer"] = shim
+            local ok, res = pcall(fn, ...)
+            package.loaded["string.buffer"] = nil
+            if not ok then
+                error(res, 0)
+            end
+            return res
+        end
+    end
+    KV.new = with_shim(KV.new)
+    KV.close = with_shim(KV.close)
+end
 
-vim.keymap.set("n", "<leader>e", function()
-	Snacks.explorer()
-end, { desc = "Toggle file explorer" })
--- vim.keymap.set("n", "<leader>ff", function()
--- 	Snacks.picker.files()
--- end)
--- vim.keymap.set("n", "<leader>fg", function()
--- 	Snacks.picker.grep()
--- end)
---
+local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { desc = desc })
+end
 
--- Buffer keybinds
--- vim.keymap.set("n", "<leader>fb", function()
--- 	Snacks.picker.buffers()
--- end, { desc = "Find buffers" })
---
--- Git stuff
--- vim.keymap.set("n", "<leader>gl", function()
--- 	-- Snacks.lazygit.log({})
--- 	Snacks.picker.git_log()
--- end, { desc = "Git Log" })
+map("<leader>tt", function()
+    Snacks.terminal()
+end, "Toggle terminal")
+map("<leader>e", function()
+    Snacks.explorer()
+end, "Toggle file explorer")
 
--- vim.keymap.set("n", "<leader>gL", function()
--- 	Snacks.picker.git_log_line()
--- end, { desc = "Git Log Line" })
+-- Find
+map("<leader>ff", function()
+    Snacks.picker.files()
+end, "Find files")
+map("<leader>fg", function()
+    Snacks.picker.grep()
+end, "Live grep")
+map("<leader>fb", function()
+    Snacks.picker.buffers()
+end, "Find buffers")
+map("<leader>fh", function()
+    Snacks.picker.help()
+end, "Find help")
+map("<leader>fr", function()
+    Snacks.picker.resume()
+end, "Resume last picker")
 
-vim.keymap.set("n", "<leader>gs", function()
-	Snacks.picker.git_status()
-end, { desc = "Git Status" })
+-- Git
+map("<leader>gs", function()
+    Snacks.picker.git_status()
+end, "Git Status")
+map("<leader>gS", function()
+    Snacks.picker.git_stash()
+end, "Git Stash")
+map("<leader>gd", function()
+    Snacks.picker.git_diff()
+end, "Git Diff (Hunks)")
+map("<leader>gf", function()
+    Snacks.picker.git_log_file()
+end, "Git Log File")
+map("<leader>gB", function()
+    Snacks.picker.git_branches()
+end, "Git Branches (switch)")
+map("<leader>gG", function()
+    Snacks.lazygit()
+end, "Lazygit")
 
-vim.keymap.set("n", "<leader>gS", function()
-	Snacks.picker.git_stash()
-end, { desc = "Git Stash" })
-
-vim.keymap.set("n", "<leader>gd", function()
-	Snacks.picker.git_diff()
-end, { desc = "Git Diff (Hunks)" })
-
-vim.keymap.set("n", "<leader>gf", function()
-	Snacks.picker.git_log_file()
-end, { desc = "Git Log File" })
-
--- Lazygit (replaced by fugitive, see plugins/fugitive.lua)
--- vim.keymap.set("n", "<leader>gg", function()
--- 	Snacks.lazygit()
--- end, { desc = "Lazygit" })
---
--- vim.keymap.set("n", "<leader>gb", function()
--- 	Snacks.lazygit.log_file()
--- end, { desc = "Lazygit Current File History" })
+-- GitHub (needs `gh auth login`)
+vim.keymap.set({ "n", "x" }, "<leader>go", function()
+    Snacks.gitbrowse()
+end, { desc = "Open file/line on GitHub" })
+map("<leader>gi", function()
+    Snacks.picker.gh_issue()
+end, "GitHub Issues")
+map("<leader>gm", function()
+    Snacks.picker.gh_pr()
+end, "GitHub Pull Requests")
