@@ -22,6 +22,7 @@ require("mason-tool-installer").setup({
         "goimports",
         "gofumpt",
         "prettierd",
+        "clang-format",
         -- NOTE: nvim-treesitter needs the tree-sitter CLI. Mason's prebuilt binary requires
         -- glibc 2.39 (this system has 2.35), so it comes from `cargo install tree-sitter-cli`.
     },
