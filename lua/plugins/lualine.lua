@@ -4,12 +4,8 @@ vim.pack.add({
 
 require("lualine").setup({
     options = {
-        theme = "gruvbox",
+        theme = "auto", -- follows the colorscheme (see plugins/colorscheme.lua)
         globalstatus = true,
     },
-    -- buffer list at the top (replaces tabline.nvim)
-    tabline = {
-        lualine_a = { "buffers" },
-        lualine_z = { "tabs" },
-    },
+    -- the tabline is hand-rolled in lua/tabline.lua
 })
