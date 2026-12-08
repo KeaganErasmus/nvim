@@ -9,8 +9,23 @@ require("conform").setup({
         go = { "goimports", "gofumpt" },
         javascript = { "prettierd", "prettier", stop_after_first = true },
         typescript = { "prettierd", "prettier", stop_after_first = true },
+        c = { "clang_format" },
+        cpp = { "clang_format" },
     },
-    -- Filetypes without a formatter above (C/C++ via clangd, Odin via ols) use the LSP.
+    formatters = {
+        clang_format = {
+            -- Use the project's .clang-format if it has one, otherwise the one in this config.
+            -- (clangd can't do this: its --fallback-style only takes a named style like LLVM.)
+            prepend_args = function(_, ctx)
+                local project = vim.fs.find({ ".clang-format", "_clang-format" }, { path = ctx.dirname, upward = true })[1]
+                if project then
+                    return { "--style=file" }
+                end
+                return { "--style=file:" .. vim.fn.stdpath("config") .. "/.clang-format" }
+            end,
+        },
+    },
+    -- Filetypes without a formatter above (e.g. Odin via ols) use the LSP.
     default_format_opts = { lsp_format = "fallback" },
     format_on_save = function(bufnr)
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
