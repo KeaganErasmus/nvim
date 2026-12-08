@@ -1,7 +1,7 @@
 require("plugins.mason")
 require("plugins.treesitter")
 require("plugins.snacks")
-require("plugins.gruvbox")
+require("plugins.colorscheme")
 require("plugins.lualine")
 require("plugins.lsp-config")
 require("plugins.gitsigns")

@@ -91,3 +91,4 @@ require("quicker").setup({})
 require("nvim-autopairs").setup()
 
 require("plugins")
+require("tabline")
