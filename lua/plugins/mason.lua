@@ -17,6 +17,7 @@ require("mason-tool-installer").setup({
         "angular-language-server",
         "gopls",
         "rust-analyzer",
+        "marksman",
         -- formatters
         "stylua",
         "goimports",

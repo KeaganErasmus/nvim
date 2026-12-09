@@ -30,6 +30,7 @@ vim.lsp.enable({
     "angularls",
     "gopls",
     "rust_analyzer",
+    "marksman",
 })
 
 -- Neovim already provides: K (hover), grr (references), gri (implementation),
