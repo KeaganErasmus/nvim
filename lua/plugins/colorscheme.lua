@@ -1,5 +1,6 @@
 vim.pack.add({
     "https://github.com/ellisonleao/gruvbox.nvim",
+    "https://github.com/blazkowolf/gruber-darker.nvim", -- Tsoding's Emacs theme (`gruber-darker`)
 })
 
 -- Colorscheme and transparent background, both remembered across sessions in small state files.

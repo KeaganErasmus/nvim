@@ -33,8 +33,11 @@ require("gitsigns").setup({
             gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
         end, "Reset selection")
         map("n", "<leader>hS", gs.stage_buffer, "Stage whole file")
+        -- capital R: discards every uncommitted change in the file
+        map("n", "<leader>hR", gs.reset_buffer, "Reset whole file (discard changes)")
         map("n", "<leader>hp", gs.preview_hunk, "Preview hunk")
         map("n", "<leader>ub", gs.toggle_current_line_blame, "Toggle inline blame")
+        map("n", "<leader>gb", gs.blame, "Blame file")
         map("n", "<leader>hb", function()
             gs.blame_line({ full = true })
         end, "Blame line")
