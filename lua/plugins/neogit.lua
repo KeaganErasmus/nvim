@@ -7,7 +7,7 @@ vim.pack.add({
 --   <Tab> expand diff   s/u/x stage/unstage/discard (file, hunk or visual lines)
 --   c  commit menu (c commit, a amend, e extend without editing message, F instant fixup)
 --   P push  F pull  b branch  r rebase  Z stash  l log  d diff (opens diffview)  q close
--- (Fugitive <leader>gg and lazygit <leader>gG are still around to compare against.)
+-- Lazygit is still on <leader>gG; blame and whole-file stage/reset live in gitsigns.lua.
 require("neogit").setup({
     kind = "tab",
     graph_style = "unicode",
@@ -21,9 +21,15 @@ require("neogit").setup({
     },
 })
 
-vim.keymap.set("n", "<leader>gn", function()
-    require("neogit").open()
-end, { desc = "Neogit: status" })
-vim.keymap.set("n", "<leader>gN", function()
-    require("neogit").open({ "commit" })
-end, { desc = "Neogit: commit menu" })
+-- Status buffer, plus shortcuts straight into the popups you'd otherwise reach from it.
+local function open(popup)
+    return function()
+        require("neogit").open(popup and { popup } or nil)
+    end
+end
+
+vim.keymap.set("n", "<leader>gg", open(), { desc = "Neogit: status" })
+vim.keymap.set("n", "<leader>gc", open("commit"), { desc = "Neogit: commit menu" })
+vim.keymap.set("n", "<leader>gp", open("push"), { desc = "Neogit: push menu" })
+vim.keymap.set("n", "<leader>gP", open("pull"), { desc = "Neogit: pull menu" })
+vim.keymap.set("n", "<leader>gl", open("log"), { desc = "Neogit: log menu" })
